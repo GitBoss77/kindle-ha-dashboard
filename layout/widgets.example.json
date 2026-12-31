@@ -1,0 +1,749 @@
+[
+  {
+    "type": "heading",
+    "name": "Miejscowość i data",
+    "x": 12,
+    "y": 0,
+    "w": 755,
+    "h": 68,
+    "heading": "{{ ['poniedziałek','wtorek','środa','czwartek','piątek','sobota','niedziela'][now().weekday()] }}, {{ now().day }} {{ ['stycznia','lutego','marca','kwietnia','maja','czerwca','lipca','sierpnia','września','października','listopada','grudnia'][now().month - 1] }}",
+    "heading_style": "title",
+    "heading_align": "left",
+    "icon_style": "none",
+    "card_style": "none",
+    "fonts": {
+      "heading": {
+        "size": 32,
+        "weight": "bold"
+      }
+    }
+  },
+  {
+    "type": "heading",
+    "name": "Godzina odczytu",
+    "x": 1090,
+    "y": 0,
+    "w": 341,
+    "h": 68,
+    "heading": "Odczyt {{ now().strftime('%H:%M') }}",
+    "heading_style": "title",
+    "heading_align": "right",
+    "icon_style": "none",
+    "card_style": "none",
+    "fonts": {
+      "heading": {
+        "size": 32,
+        "weight": "bold"
+      }
+    }
+  },
+  {
+    "type": "heading",
+    "name": "Bateria czytnika",
+    "x": 780,
+    "y": 0,
+    "w": 305,
+    "h": 68,
+    "heading_style": "title",
+    "heading_align": "left",
+    "card_style": "none",
+    "icon_style": "none",
+    "heading": "{% set p=states('sensor.kindle_battery') %}{% if is_number(p) %}Kindle {{ p|float|round(0)|int }}%{% else %}Kindle brak odczytu{% endif %}",
+    "fonts": {
+      "heading": {
+        "size": 30,
+        "weight": "bold"
+      }
+    }
+  },
+  {
+    "type": "heading",
+    "name": "Pogoda na zewnątrz",
+    "heading": "Na zewnątrz",
+    "heading_style": "title",
+    "heading_align": "left",
+    "icon_style": "none",
+    "card_style": "none",
+    "fonts": {
+      "heading": {
+        "size": 38,
+        "weight": "bold"
+      }
+    },
+    "x": 16,
+    "y": 70,
+    "w": 450,
+    "h": 59
+  },
+  {
+    "type": "heading",
+    "name": "Temperatura na zewnątrz",
+    "x": 9,
+    "y": 130,
+    "w": 455,
+    "h": 107,
+    "heading": "{% set v = state_attr('weather.home','temperature') %}{% if is_number(v) %}{{ ('%.1f' | format(v | float)) | replace('.', ',') }}°C{% else %}Brak danych{% endif %}",
+    "heading_style": "title",
+    "heading_align": "left",
+    "icon_style": "none",
+    "card_style": "none",
+    "fonts": {
+      "heading": {
+        "size": 90,
+        "weight": "bold"
+      }
+    }
+  },
+  {
+    "type": "heading",
+    "name": "Warunki pogodowe",
+    "x": 16,
+    "y": 237,
+    "w": 450,
+    "h": 65,
+    "heading": "{% set s=states('weather.home') %}{{ {'clear-night':'Pogodna noc','cloudy':'Pochmurno','exceptional':'Nietypowe warunki','fog':'Mgła','hail':'Grad','lightning':'Burza','lightning-rainy':'Burza z deszczem','partlycloudy':'Częściowo pochmurno','pouring':'Ulewny deszcz','rainy':'Deszcz','snowy':'Śnieg','snowy-rainy':'Deszcz ze śniegiem','sunny':'Słonecznie','windy':'Wietrznie','windy-variant':'Wietrznie i pochmurno'}.get(s,'Pogoda: brak danych') }}",
+    "heading_style": "title",
+    "heading_align": "left",
+    "icon_style": "none",
+    "card_style": "none",
+    "fonts": {
+      "heading": {
+        "size": 35,
+        "weight": "bold"
+      }
+    }
+  },
+  {
+    "type": "heading",
+    "name": "Stan Klima",
+    "x": 16,
+    "y": 312,
+    "w": 454,
+    "h": 62,
+    "heading": "{% set m=states('climate.air_conditioner') %}Klima: {{ {'fan_only':'wentylacja','heat':'ogrzewanie','cool':'chłodzenie','off':'wyłączony','auto':'auto','dry':'osuszanie'}.get(m,'brak danych') }}",
+    "heading_style": "title",
+    "heading_align": "left",
+    "icon_style": "none",
+    "card_style": "none",
+    "fonts": {
+      "heading": {
+        "size": 35,
+        "weight": "bold"
+      }
+    }
+  },
+  {
+    "type": "heading",
+    "name": "Salon nazwa",
+    "x": 495,
+    "y": 70,
+    "w": 450,
+    "h": 59,
+    "heading": "Salon",
+    "heading_style": "title",
+    "heading_align": "left",
+    "icon_style": "none",
+    "card_style": "none",
+    "fonts": {
+      "heading": {
+        "size": 43,
+        "weight": "bold"
+      }
+    }
+  },
+  {
+    "type": "heading",
+    "name": "Salon duża temperatura",
+    "x": 491,
+    "y": 130,
+    "w": 455,
+    "h": 107,
+    "heading": "{% set v=states('sensor.living_room_temperature') %}{% if is_number(v) and -40 <= v|float <= 85 %}{{ ('%.1f'|format(v|float))|replace('.',',') }}°C{% else %}—{% endif %}",
+    "heading_style": "title",
+    "heading_align": "left",
+    "icon_style": "none",
+    "card_style": "none",
+    "fonts": {
+      "heading": {
+        "size": 85,
+        "weight": "bold"
+      }
+    }
+  },
+  {
+    "type": "heading",
+    "name": "Salon duża wilgotność",
+    "x": 494,
+    "y": 237,
+    "w": 451,
+    "h": 65,
+    "heading": "{% set v=states('sensor.living_room_humidity') %}{% if is_number(v) and 0 <= v|float <= 100 %}{{ ('%.1f'|format(v|float))|replace('.',',') }}% wilg.{% else %}—{% endif %}",
+    "heading_style": "title",
+    "heading_align": "left",
+    "icon_style": "none",
+    "card_style": "none",
+    "fonts": {
+      "heading": {
+        "size": 52,
+        "weight": "bold"
+      }
+    }
+  },
+  {
+    "type": "heading",
+    "name": "Pokoje nazwa",
+    "x": 969,
+    "y": 70,
+    "w": 458,
+    "h": 59,
+    "heading": "Pokoje",
+    "heading_style": "title",
+    "heading_align": "left",
+    "icon_style": "none",
+    "card_style": "none",
+    "fonts": {
+      "heading": {
+        "size": 42,
+        "weight": "bold"
+      }
+    }
+  },
+  {
+    "type": "heading",
+    "name": "Pokój: sypialnia",
+    "x": 969,
+    "y": 130,
+    "w": 458,
+    "h": 60,
+    "heading": "Sypialnia  {% set v=states('sensor.bedroom_temperature') %}{% if is_number(v) and -40 <= v|float <= 85 %}{{ ('%.1f'|format(v|float))|replace('.',',') }}°C{% else %}—{% endif %}",
+    "heading_style": "title",
+    "heading_align": "left",
+    "icon_style": "none",
+    "card_style": "none",
+    "fonts": {
+      "heading": {
+        "size": 42,
+        "weight": "bold"
+      }
+    }
+  },
+  {
+    "type": "heading",
+    "name": "Pokój 1",
+    "x": 969,
+    "y": 190,
+    "w": 458,
+    "h": 60,
+    "heading": "Pokój 1  {% set v=state_attr('climate.thermostat','current_temperature') %}{% if is_number(v) %}{{ ('%.1f'|format(v|float))|replace('.',',') }}°C{% else %}—{% endif %}",
+    "heading_style": "title",
+    "heading_align": "left",
+    "icon_style": "none",
+    "card_style": "none",
+    "fonts": {
+      "heading": {
+        "size": 42,
+        "weight": "bold"
+      }
+    }
+  },
+  {
+    "type": "heading",
+    "name": "Pokój 2",
+    "x": 969,
+    "y": 250,
+    "w": 458,
+    "h": 60,
+    "heading": "Pokój 2  {% set v=states('sensor.room_2_temperature') %}{% if is_number(v) and -40 <= v|float <= 85 %}{{ ('%.1f'|format(v|float))|replace('.',',') }}°C{% else %}—{% endif %}",
+    "heading_style": "title",
+    "heading_align": "left",
+    "icon_style": "none",
+    "card_style": "none",
+    "fonts": {
+      "heading": {
+        "size": 42,
+        "weight": "bold"
+      }
+    }
+  },
+  {
+    "type": "heading",
+    "name": "Kocioł stan",
+    "x": 969,
+    "y": 312,
+    "w": 458,
+    "h": 62,
+    "heading": "{% set c='climate.thermostat' %}{% if states(c) in ['unknown','unavailable'] %}Kocioł: brak danych{% else %}Kocioł: {{ 'grzeje' if state_attr(c,'hvac_action')=='heating' else 'czeka' }} · {{ ('%.1f'|format(state_attr(c,'temperature')|float(0)))|replace('.',',') }}°{% endif %}",
+    "heading_style": "title",
+    "heading_align": "left",
+    "icon_style": "none",
+    "card_style": "none",
+    "fonts": {
+      "heading": {
+        "size": 33,
+        "weight": "bold"
+      }
+    }
+  },
+  {
+    "type": "heading",
+    "name": "Stan Nawilżacz",
+    "x": 495,
+    "y": 312,
+    "w": 451,
+    "h": 62,
+    "heading": "{% if is_state('binary_sensor.humidifier_low_water','on') %}Nawilżacz: uzupełnij wodę{% elif is_state('humidifier.living_room','on') %}Nawilżacz: nawilża{% elif is_state('humidifier.living_room','off') %}Nawilżacz: wyłączony{% else %}Nawilżacz: brak połączenia{% endif %}",
+    "heading_style": "title",
+    "heading_align": "left",
+    "icon_style": "none",
+    "card_style": "none",
+    "fonts": {
+      "heading": {
+        "size": 34,
+        "weight": "bold"
+      }
+    }
+  },
+  {
+    "type": "separator",
+    "name": "Podział góra dół",
+    "x": 22,
+    "y": 386,
+    "w": 1403,
+    "h": 4
+  },
+  {
+    "type": "separator",
+    "name": "Podział dół",
+    "x": 777,
+    "y": 410,
+    "w": 3,
+    "h": 638
+  },
+  {
+    "type": "heading",
+    "name": "Tytuł śmieci",
+    "x": 15,
+    "y": 402,
+    "w": 746,
+    "h": 62,
+    "heading": "Odbiór śmieci",
+    "heading_style": "title",
+    "heading_align": "left",
+    "icon_style": "none",
+    "card_style": "none",
+    "fonts": {
+      "heading": {
+        "size": 43,
+        "weight": "bold"
+      }
+    }
+  },
+  {
+    "type": "calendar",
+    "name": "Najbliższe odbiory",
+    "entity": "calendar.waste_collection",
+    "x": 14,
+    "y": 469,
+    "w": 748,
+    "h": 252,
+    "max_events": 3,
+    "days_ahead": 45,
+    "card_style": "none",
+    "title": "",
+    "fonts": {
+      "primary": {
+        "size": 46,
+        "weight": "bold"
+      },
+      "value": {
+        "size": 39,
+        "weight": "bold"
+      }
+    },
+    "hide_icon": true,
+    "row_height": 84
+  },
+  {
+    "type": "heading",
+    "name": "Brak harmonogramu",
+    "x": 14,
+    "y": 468,
+    "w": 748,
+    "h": 75,
+    "heading": "{% if states('calendar.waste_collection') in ['unavailable','unknown'] %}Harmonogram: brak połączenia{% endif %}",
+    "heading_style": "title",
+    "heading_align": "left",
+    "icon_style": "none",
+    "card_style": "none",
+    "fonts": {
+      "heading": {
+        "size": 39,
+        "weight": "bold"
+      }
+    }
+  },
+  {
+    "type": "separator",
+    "name": "Śmieci i terminy",
+    "x": 22,
+    "y": 729,
+    "w": 731,
+    "h": 3
+  },
+  {
+    "type": "heading",
+    "name": "Tytuł kalendarza",
+    "x": 15,
+    "y": 743,
+    "w": 746,
+    "h": 66,
+    "heading": "Kalendarz",
+    "heading_style": "title",
+    "heading_align": "left",
+    "icon_style": "none",
+    "card_style": "none",
+    "fonts": {
+      "heading": {
+        "size": 43,
+        "weight": "bold"
+      }
+    }
+  },
+  {
+    "type": "calendar",
+    "name": "Terminy",
+    "entity": "calendar.family",
+    "x": 14,
+    "y": 816,
+    "w": 748,
+    "h": 224,
+    "max_events": 2,
+    "days_ahead": 30,
+    "card_style": "none",
+    "title": "",
+    "fonts": {
+      "primary": {
+        "size": 46,
+        "weight": "bold"
+      },
+      "value": {
+        "size": 39,
+        "weight": "bold"
+      }
+    },
+    "hide_icon": true,
+    "row_height": 112
+  },
+  {
+    "type": "heading",
+    "name": "Stan kalendarza",
+    "x": 15,
+    "y": 816,
+    "w": 746,
+    "h": 84,
+    "heading": "{% set e='calendar.family' %}{% set d=as_datetime(state_attr(e,'start_time'),none) %}{% set empty=d is none or as_local(d)>now()+timedelta(days=30) %}{% if states(e) in ['unavailable','unknown'] %}Kalendarz: brak połączenia{% elif empty %}Brak nadchodzących terminów{% endif %}",
+    "heading_style": "title",
+    "heading_align": "left",
+    "icon_style": "none",
+    "card_style": "none",
+    "fonts": {
+      "heading": {
+        "size": 39,
+        "weight": "bold"
+      }
+    }
+  },
+  {
+    "type": "heading",
+    "name": "Zakres kalendarza",
+    "x": 15,
+    "y": 903,
+    "w": 746,
+    "h": 70,
+    "heading": "{% set e='calendar.family' %}{% set d=as_datetime(state_attr(e,'start_time'),none) %}{% set empty=d is none or as_local(d)>now()+timedelta(days=30) %}{% if states(e) not in ['unavailable','unknown'] and empty %}Najbliższe 30 dni{% endif %}",
+    "heading_style": "title",
+    "heading_align": "left",
+    "icon_style": "none",
+    "card_style": "none",
+    "fonts": {
+      "heading": {
+        "size": 34,
+        "weight": "bold"
+      }
+    }
+  },
+  {
+    "type": "heading",
+    "name": "Tytuł energii",
+    "x": 1031,
+    "y": 402,
+    "w": 255,
+    "h": 62,
+    "heading": "Energia",
+    "heading_style": "title",
+    "heading_align": "left",
+    "icon_style": "none",
+    "card_style": "none",
+    "fonts": {
+      "heading": {
+        "size": 43,
+        "weight": "bold"
+      }
+    }
+  },
+  {
+    "type": "heading",
+    "name": "PV dzisiaj etykieta",
+    "x": 797,
+    "y": 481,
+    "w": 317,
+    "h": 55,
+    "heading": "PV dzisiaj",
+    "heading_style": "title",
+    "heading_align": "left",
+    "icon_style": "none",
+    "card_style": "none",
+    "fonts": {
+      "heading": {
+        "size": 33,
+        "weight": "bold"
+      }
+    }
+  },
+  {
+    "type": "heading",
+    "name": "Magazyn etykieta",
+    "x": 1126,
+    "y": 481,
+    "w": 307,
+    "h": 55,
+    "heading": "Magazyn",
+    "heading_style": "title",
+    "heading_align": "left",
+    "icon_style": "none",
+    "card_style": "none",
+    "fonts": {
+      "heading": {
+        "size": 33,
+        "weight": "bold"
+      }
+    }
+  },
+  {
+    "type": "heading",
+    "name": "PV dzisiaj",
+    "x": 795,
+    "y": 535,
+    "w": 320,
+    "h": 81,
+    "heading": "{% set v = states('sensor.pv_energy_today') %}{% if is_number(v) %}{{ ('%.1f' | format((v | float) / 1)) | replace('.', ',') }}{% else %}—{% endif %} kWh",
+    "heading_style": "title",
+    "heading_align": "left",
+    "icon_style": "none",
+    "card_style": "none",
+    "fonts": {
+      "heading": {
+        "size": 55,
+        "weight": "bold"
+      }
+    }
+  },
+  {
+    "type": "heading",
+    "name": "Magazyn",
+    "x": 1124,
+    "y": 535,
+    "w": 309,
+    "h": 81,
+    "heading": "{% set v = states('sensor.battery_soc') %}{% if is_number(v) %}{{ ('%.0f' | format((v | float) / 1)) | replace('.', ',') }}%{% else %}—{% endif %}",
+    "heading_style": "title",
+    "heading_align": "left",
+    "icon_style": "none",
+    "card_style": "none",
+    "fonts": {
+      "heading": {
+        "size": 60,
+        "weight": "bold"
+      }
+    }
+  },
+  {
+    "type": "heading",
+    "name": "PV teraz etykieta",
+    "x": 797,
+    "y": 680,
+    "w": 317,
+    "h": 55,
+    "heading": "PV teraz",
+    "heading_style": "title",
+    "heading_align": "left",
+    "icon_style": "none",
+    "card_style": "none",
+    "fonts": {
+      "heading": {
+        "size": 33,
+        "weight": "bold"
+      }
+    }
+  },
+  {
+    "type": "heading",
+    "name": "Pobór domu etykieta",
+    "x": 1126,
+    "y": 680,
+    "w": 307,
+    "h": 55,
+    "heading": "Dom zużywa",
+    "heading_style": "title",
+    "heading_align": "left",
+    "icon_style": "none",
+    "card_style": "none",
+    "fonts": {
+      "heading": {
+        "size": 33,
+        "weight": "bold"
+      }
+    }
+  },
+  {
+    "type": "heading",
+    "name": "PV teraz",
+    "x": 795,
+    "y": 738,
+    "w": 321,
+    "h": 86,
+    "heading": "{% set v = states('sensor.pv_power') %}{% if is_number(v) %}{{ ('%.2f' | format((v | float) / 1000)) | replace('.', ',') }}{% else %}—{% endif %} kW",
+    "heading_style": "title",
+    "heading_align": "left",
+    "icon_style": "none",
+    "card_style": "none",
+    "fonts": {
+      "heading": {
+        "size": 55,
+        "weight": "bold"
+      }
+    }
+  },
+  {
+    "type": "heading",
+    "name": "Pobór domu",
+    "x": 1124,
+    "y": 738,
+    "w": 309,
+    "h": 86,
+    "heading": "{% set v = states('sensor.house_load') %}{% if is_number(v) %}{{ ('%.2f' | format((v | float) / 1000)) | replace('.', ',') }}{% else %}—{% endif %} kW",
+    "heading_style": "title",
+    "heading_align": "left",
+    "icon_style": "none",
+    "card_style": "none",
+    "fonts": {
+      "heading": {
+        "size": 55,
+        "weight": "bold"
+      }
+    }
+  },
+  {
+    "type": "heading",
+    "name": "Przepływ magazynu",
+    "x": 1126,
+    "y": 612,
+    "w": 307,
+    "h": 55,
+    "heading": "{% if is_state('input_boolean.battery_charging_blocked','on') %}Blokada ładowania{% elif is_state('input_boolean.battery_charging_paused','on') %}Pauza: obciążenie{% else %}{% set raw=states('sensor.battery_power') %}{% if not is_number(raw) %}Brak danych{% elif raw|float == 0 %}Brak przepływu{% else %}{% set p=raw|float %}{% if p < 0 %}Oddaje {% else %}Ładuje się {% endif %}{% if p|abs < 100 %}{{ '%.0f'|format(p|abs) }} W{% else %}{{ ('%.2f'|format((p|abs)/1000))|replace('.',',') }} kW{% endif %}{% endif %}{% endif %}",
+    "heading_style": "title",
+    "heading_align": "left",
+    "icon_style": "none",
+    "card_style": "none",
+    "fonts": {
+      "heading": {
+        "size": 30,
+        "weight": "bold"
+      }
+    }
+  },
+  {
+    "type": "separator",
+    "name": "Energia i fazy",
+    "x": 801,
+    "y": 852,
+    "w": 623,
+    "h": 3
+  },
+  {
+    "type": "heading",
+    "name": "Fazy jednostka",
+    "x": 797,
+    "y": 864,
+    "w": 626,
+    "h": 64,
+    "heading": "Moc na fazach · kW",
+    "heading_style": "title",
+    "heading_align": "left",
+    "icon_style": "none",
+    "card_style": "none",
+    "fonts": {
+      "heading": {
+        "size": 34,
+        "weight": "bold"
+      }
+    }
+  },
+  {
+    "type": "heading",
+    "name": "Faza L1 kompakt",
+    "x": 793,
+    "y": 938,
+    "w": 212,
+    "h": 88,
+    "heading": "L1 · {% set v=states('sensor.phase_power_l1') %}{% if is_number(v) and 0 <= v|float <= 100000 %}{{ ('%.2f'|format(v|float/1000))|replace('.',',') }}{% else %}—{% endif %}",
+    "heading_style": "title",
+    "heading_align": "left",
+    "icon_style": "none",
+    "card_style": "none",
+    "fonts": {
+      "heading": {
+        "size": 32,
+        "weight": "bold"
+      }
+    }
+  },
+  {
+    "type": "heading",
+    "name": "Faza L2 kompakt",
+    "x": 1005,
+    "y": 938,
+    "w": 212,
+    "h": 88,
+    "heading": "L2 · {% set v=states('sensor.phase_power_l2') %}{% if is_number(v) and 0 <= v|float <= 100000 %}{{ ('%.2f'|format(v|float/1000))|replace('.',',') }}{% else %}—{% endif %}",
+    "heading_style": "title",
+    "heading_align": "left",
+    "icon_style": "none",
+    "card_style": "none",
+    "fonts": {
+      "heading": {
+        "size": 32,
+        "weight": "bold"
+      }
+    }
+  },
+  {
+    "type": "heading",
+    "name": "Faza L3 kompakt",
+    "x": 1217,
+    "y": 938,
+    "w": 213,
+    "h": 88,
+    "heading": "L3 · {% set v=states('sensor.phase_power_l3') %}{% if is_number(v) and 0 <= v|float <= 100000 %}{{ ('%.2f'|format(v|float/1000))|replace('.',',') }}{% else %}—{% endif %}",
+    "heading_style": "title",
+    "heading_align": "left",
+    "icon_style": "none",
+    "card_style": "none",
+    "fonts": {
+      "heading": {
+        "size": 32,
+        "weight": "bold"
+      }
+    }
+  }
+]
